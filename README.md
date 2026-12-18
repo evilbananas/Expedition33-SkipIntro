@@ -2,7 +2,8 @@
 
 A [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) mod for **Clair Obscur: Expedition 33** that skips the epilepsy warning, studio logos and autosave warning at startup, so the game goes straight to the title screen.
 
-The "press any button" title screen is left in. Skipping it left the controller unresponsive on the main menu.
+> [!NOTE]
+> The "press any button" title screen is left in. Skipping it left the controller unresponsive on the main menu.
 
 ## Requirements
 - Clair Obscur: Expedition 33 (Steam)
