@@ -6,7 +6,7 @@ A [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) mod for **Clair Obscur: Expediti
 > The "press any button" title screen is left in. Skipping it left the controller unresponsive on the main menu.
 
 ## Requirements
-- Clair Obscur: Expedition 33 (Steam or GOG; only Steam has been tested)
+- Clair Obscur: Expedition 33 (only tested on Steam)
 
 UE4SS v4.0.0 is included in the download, so you don't need to install it separately.
 
