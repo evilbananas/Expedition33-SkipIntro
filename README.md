@@ -3,7 +3,7 @@
 A [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) mod for **Clair Obscur: Expedition 33** that skips the epilepsy warning, studio logos and autosave warning at startup, so the game goes straight to the title screen. No game files are modified.
 
 ## Requirements
-- Clair Obscur: Expedition 33 (only tested on Steam; the Xbox app/Microsoft Store version is untested)
+- Clair Obscur: Expedition 33 (only tested on Steam)
 
 UE4SS v4.0.0 is included in the download, so you don't need to install it separately.
 
