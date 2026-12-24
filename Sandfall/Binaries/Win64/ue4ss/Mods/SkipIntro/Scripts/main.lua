@@ -1,10 +1,6 @@
--- Each boot screen tells the game it's done by calling its own finish function, and the game then shows the next
--- one. Hide each screen as it's created and call that function, so the game moves straight on.
-local SCREENS = {
-    WBP_SplashScreen_Epilepsy = "OnMainAnimationFinished",
-    WBP_SplashScreens_Logos = "OnPlayAnimationFinished",
-    WBP_SplashScreen_SaveWarning = "OnMainAnimationFinished",
-}
+-- The game starts in a small level that shows the epilepsy warning, the logos and the autosave warning, then opens the
+-- main menu. Its game mode has a function for each step, so as soon as the first screen is created, call the last one.
+local BOOTSTRAP = "BP_jRPG_GM_Bootstrap_C"
 
 -- The loading screen before the main menu waits until the game's shaders are compiled, but gets few chances to start
 -- compiling more. With the normal batch size, skipping straight to it takes longer than watching the intro.
@@ -35,27 +31,31 @@ end
 -- every level load, but only the first one counts.
 RegisterInitGameStatePostHook(function(context) useBigShaderBatches(context:get()) end)
 
-local skipped = {}
+local opened = false
 
-local function skip(name, screen)
-    if skipped[name] then return end
-    skipped[name] = true
+local function openMainMenu(screen)
     screen:SetRenderOpacity(0.0)
-    -- The game listens for the screen finishing only after creating it, so finish it on the next frame
+    if opened then return end
+    opened = true
+    -- The game is still setting up the screen, so wait for the next frame
     ExecuteInGameThreadAfterFrames(1, function()
-        if not screen:IsValid() then return end
+        local bootstrap = FindFirstOf(BOOTSTRAP)
+        if not bootstrap:IsValid() then return end
         -- In case the mod loaded too late for the hook above
-        useBigShaderBatches(screen)
-        screen[SCREENS[name]](screen)
-        print("[SkipIntro] Skipped " .. name .. "\n")
+        useBigShaderBatches(bootstrap)
+        bootstrap:OnSaveWarningSplashScreenCompleted()
+        print("[SkipIntro] Opened the main menu\n")
     end)
 end
 
-for name in pairs(SCREENS) do
-    NotifyOnNewObject("/Game/UI/Widgets/SplashScreens/" .. name .. "." .. name .. "_C", function(screen)
-        skip(name, screen)
-    end)
-end
+NotifyOnNewObject("/Game/UI/Widgets/SplashScreens/WBP_SplashScreen_Epilepsy.WBP_SplashScreen_Epilepsy_C", openMainMenu)
+
+-- If the mod loads late, the first screen may already be up, and NotifyOnNewObject only reports new ones. It still
+-- exists while the later screens are showing, so this works during those too.
+ExecuteInGameThread(function()
+    local screen = FindFirstOf("WBP_SplashScreen_Epilepsy_C")
+    if screen:IsValid() then openMainMenu(screen) end
+end)
 
 -- Put the normal shader settings back at the title screen. No frame runs until the loading screen is over, so waiting
 -- for one keeps the big batches until then.
@@ -65,16 +65,4 @@ NotifyOnNewObject("/Game/UI/Widgets/MainMenu/WBP_MM_TitleScreen.WBP_MM_TitleScre
         setShaderBatches(title, normalSize, normalTime)
         normalSize = nil
     end)
-end)
-
--- If the mod loads late, a screen may already be up, and NotifyOnNewObject only reports new ones. Screens that have
--- ended still exist until the main menu loads, so skip only the newest.
-ExecuteInGameThread(function()
-    for _, name in ipairs({ "WBP_SplashScreen_SaveWarning", "WBP_SplashScreens_Logos", "WBP_SplashScreen_Epilepsy" }) do
-        local screen = FindFirstOf(name .. "_C")
-        if screen:IsValid() then
-            skip(name, screen)
-            return
-        end
-    end
 end)
