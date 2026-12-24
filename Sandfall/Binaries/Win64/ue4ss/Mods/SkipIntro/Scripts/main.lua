@@ -50,8 +50,9 @@ end
 
 NotifyOnNewObject("/Game/UI/Widgets/SplashScreens/WBP_SplashScreen_Epilepsy.WBP_SplashScreen_Epilepsy_C", openMainMenu)
 
--- If the mod loads late, the first screen may already be up, and NotifyOnNewObject only reports new ones. It still
--- exists while the later screens are showing, so this works during those too.
+-- UE4SS holds back NotifyOnNewObject for a screen created before the first frame until a mod uses ExecuteInGameThread,
+-- so this call is needed even when there's nothing to find. It also covers the mod loading late: the first screen still
+-- exists while the later ones are showing.
 ExecuteInGameThread(function()
     local screen = FindFirstOf("WBP_SplashScreen_Epilepsy_C")
     if screen:IsValid() then openMainMenu(screen) end
