@@ -27,7 +27,7 @@ Sandfall\Binaries\Win64*\
 \* `WinGDK` instead of `Win64` for the Xbox app/Microsoft Store version.
 
 > [!NOTE]
-> If already using UE4SS, extract only the `ue4ss\Mods\SkipIntro` folder into your existing UE4SS `Mods` folder.
+> If already using UE4SS, extract only the `ue4ss\Mods\SkipIntro` folder into your existing UE4SS `Mods` folder. **UE4SS v4.0.0 or newer required.**
 
 ## Uninstall
 For the Xbox app/Microsoft Store version, use `WinGDK` instead of `Win64` in these paths.
